@@ -1,0 +1,465 @@
+/* ================= GLOBAL ================= */
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  line-height:1.6;
+}
+
+.section{
+  padding:70px 20px;
+  text-align:center;
+}
+
+h2{
+  margin-bottom:40px;
+}
+
+/* ================= KEYFRAMES ================= */
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+@keyframes lift{
+  to{transform:translateY(-12px)}
+}
+
+@keyframes slideIn{
+  from{transform:translateX(-100px);opacity:0}
+  to{transform:translateX(0);opacity:1}
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+}
+
+@keyframes rotate{
+  to{transform:rotate(360deg)}
+}
+
+@keyframes bounce{
+  50%{transform:translateY(-10px)}
+}
+
+@keyframes shimmer{
+  0%{background-position:-400px 0}
+  100%{background-position:400px 0}
+}
+
+@keyframes gradientMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+@keyframes fillBar{
+  from{width:0}
+  to{width:80%}
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+}
+
+/* NEW fade for task 17 */
+@keyframes fadeOnly{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+/* ================= 1 PROFILE ================= */
+.profile-wrapper{
+  display:flex;
+  justify-content:center;
+}
+.profile-card{
+  background:#f4f4f4;
+  padding:30px;
+  width:260px;
+  animation:fadeIn 1s;
+  transition:.3s;
+}
+.profile-card:hover{
+  transform:translateY(-12px);
+}
+.social-icons{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+}
+
+/* ================= 2 NAVBAR ================= */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  padding:15px 40px;
+  background:#222;
+  color:#fff;
+}
+.nav-links{
+  display:flex;
+  gap:25px;
+}
+.nav-links a{
+  color:white;
+  text-decoration:none;
+  position:relative;
+}
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  width:0;
+  height:2px;
+  background:white;
+  bottom:-4px;
+  left:0;
+  transition:.3s;
+}
+.nav-links a:hover::after{
+  width:100%;
+}
+
+@media(max-width:768px){
+  .nav-links{
+    flex-direction:column;
+    align-items:center;
+  }
+}
+
+/* ================= 3 GRID ================= */
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.product{
+  padding:50px;
+  background:#ddd;
+  transition:.3s;
+}
+.product:hover{
+  transform:scale(1.1);
+}
+
+/* ================= 4 HERO ================= */
+.hero{
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  padding:80px 20px;
+}
+.hero-text{
+  animation:slideIn 1s;
+}
+.pulse-btn{
+  padding:12px 25px;
+  animation:pulse 2s infinite;
+}
+
+/* ================= 5 PRICING ================= */
+.pricing {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.price-card {
+  padding: 50px;
+  background: #d9d9d9;
+  text-align: center;
+  transition: 0.3s ease;
+  border-radius: 5px;
+}
+
+.price-card:nth-child(2) {
+  border: 4px solid #ffc107;
+  background: linear-gradient(270deg, #ff6ec4, #7873f5, #4facfe);
+  background-size: 400% 400%;
+  animation: gradientMove 6s ease infinite;
+  color: white;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ================= 6 GALLERY ================= */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 150px; /* consistent row height */
+  gap: 10px;
+  margin-bottom: 40px; /* so it doesn't overlap next section */
+}
+
+.gallery div {
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(100%);
+  transition: filter 0.5s ease, transform 0.4s ease;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+}
+
+.gallery div:hover {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+.big {
+  grid-row: span 2;
+  grid-column: span 2;
+}
+
+
+
+/* ================= 7 DASHBOARD ================= */
+.dashboard{
+  display:grid;
+  grid-template-columns:200px 1fr;
+}
+.dashboard-main{
+  display:flex;
+  flex-direction:column;
+}
+.dashboard header{
+  padding:20px;
+  background:#ddd;
+}
+.shimmer{
+  height:40px;
+  margin:20px;
+  background:linear-gradient(90deg,#eee 25%,#ddd 50%,#eee 75%);
+  background-size:400px 100%;
+  animation:shimmer 1.5s infinite linear;
+}
+.dashboard main{
+  padding:40px;
+}
+
+/* ================= 8 TIMELINE ================= */
+.timeline{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+.timeline-item{
+  padding:20px;
+  background:#ddd;
+  animation:pulse 2s infinite;
+}
+
+/* ================= 9 STATS ================= */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.stat-card{
+  padding:40px;
+  background:#eee;
+  animation:bounce 2s infinite;
+}
+
+/* ================= 10 TESTIMONIALS ================= */
+.testimonials{
+  background:linear-gradient(-45deg,#fbc2eb,#a6c1ee,#fbc2eb);
+  background-size:300% 300%;
+  animation:gradientMove 8s infinite;
+}
+.testimonial-wrapper{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+}
+.testimonial{
+  padding:30px;
+  background:#ddd;
+  animation:float 4s infinite;
+}
+
+/* ================= 11 LOADER ================= */
+.loader-section{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:200px;
+}
+.loader{
+  width:70px;
+  height:70px;
+  border:6px solid #ccc;
+  border-top:6px solid black;
+  border-radius:50%;
+  animation:rotate 1s linear infinite;
+}
+
+/* ================= 12 MAGAZINE ================= */
+.fade-section{
+  animation:fadeIn 2s;
+}
+.magazine{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.featured{
+  grid-column:span 2;
+  padding:40px;
+  background:#ccc;
+}
+
+/* ================= 13 BUTTONS ================= */
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+}
+button{
+  padding:10px 20px;
+  cursor:pointer;
+}
+.btn1:hover{background:black;color:white}
+.btn2:hover{transform:scale(1.2)}
+.btn3:hover{box-shadow:0 0 15px blue}
+.btn4:hover{transform:translateX(10px)}
+.btn5:hover{animation:bounce .5s}
+
+/* ================= 14 SPLIT ================= */
+.split{
+  display:flex;
+}
+.left,.right{
+  flex:1;
+  padding:100px;
+}
+.left{background:#ddd}
+.right{background:#bbb}
+
+/* ================= 15 FLIP ================= */
+.flip-container{
+  display:flex;
+  justify-content:center;
+}
+.flip-card{
+  width:220px;
+  height:160px;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:1s;
+}
+.flip-container:hover .flip-card{
+  transform:rotateY(180deg);
+}
+.front,.back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  backface-visibility:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#ddd;
+}
+.back{
+  transform:rotateY(180deg);
+  background:#bbb;
+}
+
+/* ================= 16 FOOTER ================= */
+.footer{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  padding:50px;
+  background:#222;
+  color:white;
+  text-align:center;
+}
+.footer div:hover{
+  color:gold;
+  transition:.3s;
+}
+
+/* ================= 17 ANIMATED BG ================= */
+.animated-bg{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  padding:120px 20px;
+  text-align:center;
+  color:white;
+
+  background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a6c1ee);
+  background-size:400% 400%;
+  animation:gradientMove 8s ease infinite;
+}
+
+.animated-bg h2{
+  opacity:0;
+  animation:fadeOnly 1.5s ease forwards;
+}
+
+.animated-bg p{
+  opacity:0;
+  animation:fadeOnly 2s ease forwards;
+  animation-delay:0.8s;
+}
+
+/* ================= 18 ECOMMERCE ================= */
+.ecommerce{
+  display:grid;
+  grid-template-columns:200px 1fr;
+  gap:20px;
+}
+.products{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.item{
+  padding:30px;
+  background:#ddd;
+  transition:.3s;
+}
+.item button{
+  margin-top:15px;
+  padding:8px 15px;
+  transition:.3s;
+}
+.item button:hover{
+  background:black;
+  color:white;
+  transform:scale(1.1);
+}
+
+/* ================= 19 PROGRESS ================= */
+.progress{
+  width:80%;
+  height:25px;
+  background:#ddd;
+  margin:auto;
+}
+.fill{
+  height:100%;
+  background:green;
+  animation:fillBar 3s forwards;
+}
+
+/* ================= 20 ADVANCED ================= */
+.advanced{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.creative-box{
+  padding:70px;
+  background:#ccc;
+  animation:pulse 3s infinite, bounce 4s infinite, fadeIn 2s;
+}
